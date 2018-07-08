@@ -1,27 +1,4 @@
-AlarmNotification: 
-
-package com.idesign.okalarm;
-
-import android.app.Notification;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
-import android.app.PendingIntent;
-import android.app.TaskStackBuilder;
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.media.RingtoneManager;
-import android.net.Uri;
-import android.os.Bundle;
-import android.service.notification.NotificationListenerService;
-import android.support.v4.app.NotificationCompat;
-import android.support.v4.app.NotificationManagerCompat;
-import android.support.v4.app.RemoteInput;
-
-import com.idesign.okalarm.Interfaces.OnBootListener;
-
-import java.time.LocalDate;
-
+```
 public class AlarmNotification extends BroadcastReceiver {
   private static final String TAG = "MyAlarmNotification";
   public static final String DESCRIPTION = "alert alarms";
@@ -76,20 +53,8 @@ public class AlarmNotification extends BroadcastReceiver {
   }
 }
 
-AlarmReceiver:
 
-package com.idesign.okalarm;
 
-import android.app.PendingIntent;
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.media.Ringtone;
-import android.media.RingtoneManager;
-import android.net.Uri;
-import android.os.Bundle;
-
-import com.idesign.okalarm.Interfaces.OnAlarmRing;
 
 public class AlarmReceiver extends BroadcastReceiver {
 
@@ -135,6 +100,8 @@ public class AlarmReceiver extends BroadcastReceiver {
     return ringtone;
   }
 }
+
+
 
 public class MainActivity extends AppCompatActivity implements AlarmFragment.OnAlarmSet,
 AlarmItemListener,
@@ -249,3 +216,4 @@ OnBootListener {
     }
     return null;
   }
+```
