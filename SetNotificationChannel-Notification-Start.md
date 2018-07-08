@@ -1,4 +1,3 @@
-
 public class AlarmNotification extends BroadcastReceiver {
   private static final String TAG = "MyAlarmNotification";
   public static final String DESCRIPTION = "alert alarms";
@@ -44,24 +43,25 @@ public class AlarmNotification extends BroadcastReceiver {
     .setLabel(replyLabel)
     .build();
 
-    PendingIntent pendingIntent = PendingIntent.getBroadcast(context.getApplicationContext(), 101, intent, PendingIntent.FLAG_UPDATE_CURRENT);
+    PendingIntent pendingIntent = PendingIntent.getActivity(context.getApplicationContext(), 101, intent, PendingIntent.FLAG_UPDATE_CURRENT);
 
-    NotificationCompat.Action action = new NotificationCompat.Action.Builder(R.mipmap.ic_launcher_round, TAG, pendingIntent)
+    NotificationCompat.Action action = new NotificationCompat.Action.Builder(R.drawable.ic_add_alarm_black_24dp, TAG, pendingIntent)
     .addRemoteInput(remoteInput)
     .build();
 
-    NotificationCompat.Builder builder = new NotificationCompat.Builder(context, AlarmNotification.CHANNEL_ID)
+    Notification notification = new NotificationCompat.Builder(context.getApplicationContext(), AlarmNotification.CHANNEL_ID)
+    .setContentTitle(TAG)
     .setContentText("Click here")
     .setSound(alarmSound)
     .setSmallIcon(R.mipmap.ic_launcher_round)
     .setPriority(NotificationCompat.PRIORITY_DEFAULT)
-    .setContentIntent(pendingIntent)
-    .addAction(action);
+    .addAction(action).build();
 
-    NotificationManagerCompat manager = NotificationManagerCompat.from(context);
-    manager.notify(ALARM_REQUEST_CODE, builder.build());
+    NotificationManagerCompat manager = NotificationManagerCompat.from(context.getApplicationContext());
+    manager.notify(ALARM_REQUEST_CODE, notification);
   }
 }
+
 
 
 
